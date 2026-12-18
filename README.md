@@ -88,6 +88,37 @@ on first login -- MFA is mandatory, including in the demo, because
 making it skippable "just for the demo" would be exactly the kind of
 shortcut this project is arguing against.
 
+## Try the hosted demo
+
+A live instance runs at **https://pdms-ewm7.onrender.com** (Render's free
+tier -- it sleeps after 15 minutes idle, so the first request after a
+quiet spell can take 30-60 seconds to wake up).
+
+That instance is one shared database rather than one-per-visitor, so each
+demo account's authenticator enrollment only happens once -- the first
+person to complete it "claims" that account's one-time setup window.
+Rather than skip MFA for the hosted demo specifically (which would be
+exactly the shortcut the project argues against), each account's TOTP
+secret is published here, the same way its password already is above.
+Add the `secret` value below to any authenticator app (Google
+Authenticator, Authy, etc. all have a manual "enter a setup key" option)
+to generate valid 6-digit codes for that account:
+
+| Username            | Password          | TOTP secret (base32)               |
+| ------------------- | ----------------- | ----------------------------------- |
+| `admin_demo`         | `Demo-Pass-2026!` | `IEHMV5RNDUYC42SLAPOPYSGXONCWZXKC`  |
+| `sho_demo`           | `Demo-Pass-2026!` | `OA2B2WTJ3CN2MKIESIHON4JXJSZVZQJC`  |
+| `investigator_demo`  | `Demo-Pass-2026!` | `TRQ6HMQGZWNUPPDID5Y72TQ2EBGM2Y55`  |
+| `clerk_demo`         | `Demo-Pass-2026!` | `T3DRDI34MEMCTGUZCOCJIMYHIJXAKG46`  |
+| `auditor_demo`       | `Demo-Pass-2026!` | `VLN3J3ZVGWNS73QTBMBUD464TAJ4PD6N`  |
+
+These are seeded demo accounts with no real personal data behind them --
+publishing their TOTP secrets alongside their already-published password
+doesn't weaken anything; it just makes a shared public demo usable by
+more than whoever enrolls first. Clone the repo and run `seed_demo`
+yourself (see above) for a private database where you enroll MFA for
+real on first login, same as any real deployment.
+
 ## Security controls at a glance
 
 | Concern                                 | Where it lives                                                                                |
